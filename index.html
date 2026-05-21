@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estimate child injury compensation using our free calculator. Understand how claims are valued based on Judicial College Guidelines.">
+    <meta name="robots" content="index, follow">
+    <title>Child Injury Compensation Calculator | Estimate Your Claim</title>
+    <link rel="canonical" href="https://childinjuryclaims.co.uk/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        * { font-family: 'Inter', sans-serif; }
+        .gold-gradient { background: linear-gradient(135deg, #C7A368, #e0b979, #C7A368); }
+        .card-hover { transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(199,163,104,0.15); }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .result-box { transition: all 0.4s ease; }
+        .result-box.show { opacity: 1; transform: translateY(0); }
+        .result-box.hide { opacity: 0; transform: translateY(10px); }
+        select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+    </style>
+</head>
+<body class="bg-white text-stone-900 antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 h-16 flex items-center bg-white/90 border-b border-stone-100" style="backdrop-filter: blur(12px);">
+        <div class="max-w-5xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="https://childinjuryclaims.co.uk/" class="flex items-center gap-2.5 group" target="_blank" rel="noopener">
+                <div class="w-9 h-9 rounded-lg bg-stone-900 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+                </div>
+                <span class="font-semibold text-stone-900 text-sm tracking-tight">ChildInjuryClaims<span class="text-amber-600">.co.uk</span></span>
+            </a>
+            <span class="text-xs font-medium text-stone-400 tracking-wide uppercase hidden sm:block">Compensation Calculator</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="pt-16 pb-12 md:pt-24 md:pb-16" style="background: #FBF9F6;">
+        <div class="max-w-5xl mx-auto px-6 text-center fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(199,163,104,0.15); border: 1px solid rgba(199,163,104,0.3);">
+                <i data-lucide="calculator" class="w-4 h-4 text-amber-600"></i>
+                <span class="text-amber-700 text-xs font-medium tracking-wider uppercase">Free Estimation Tool</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-semibold tracking-tight mb-5 leading-tight">Child Injury Compensation Calculator</h1>
+            <p class="text-stone-500 leading-relaxed max-w-2xl mx-auto">Estimate potential compensation for a child's injury based on Judicial College Guidelines. Select the injury type and severity below for an indicative bracket.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="py-12 md:py-16">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="max-w-xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 md:p-10 border border-stone-100 fade-in" style="box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(199,163,104,0.15);">
+                            <i data-lucide="scale" class="w-5 h-5 text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-lg">Estimate Your Claim</h2>
+                            <p class="text-xs text-stone-400">Based on JCG brackets</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Injury Type -->
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-2">Injury Type</label>
+                            <select id="injuryType" class="w-full px-4 py-3.5 rounded-xl border border-stone-200 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-400 transition-all bg-white pr-10">
+                                <option value="">-- Select injury type --</option>
+                                <option value="brain">Brain Damage</option>
+                                <option value="back">Back Injury</option>
+                                <option value="arm">Arm / Wrist Injury</option>
+                                <option value="knee">Knee Injury</option>
+                                <option value="foot">Foot Injury</option>
+                                <option value="hand">Hand Injury</option>
+                                <option value="achilles">Achilles Tendon</option>
+                                <option value="multiple">Multiple Severe Injuries</option>
+                            </select>
+                        </div>
+
+                        <!-- Severity -->
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-2">Severity Level</label>
+                            <select id="severity" class="w-full px-4 py-3.5 rounded-xl border border-stone-200 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-400 transition-all bg-white pr-10" disabled>
+                                <option value="">-- Select severity --</option>
+                            </select>
+                        </div>
+
+                        <!-- Calculate Button -->
+                        <button id="calcBtn" class="w-full py-4 gold-gradient text-stone-900 font-semibold rounded-xl hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0" disabled>
+                            Calculate Estimate
+                        </button>
+                    </div>
+
+                    <!-- Result -->
+                    <div id="resultBox" class="result-box hide mt-8 p-6 rounded-xl border border-amber-200" style="background: rgba(199,163,104,0.06);">
+                        <p class="text-xs font-medium text-amber-600 tracking-wider uppercase mb-2">Indicative Compensation Bracket</p>
+                        <p id="resultValue" class="text-3xl font-bold text-stone-900 mb-3">—</p>
+                        <p id="resultDesc" class="text-sm text-stone-500 leading-relaxed"></p>
+                        <p class="text-xs text-stone-400 mt-4 leading-relaxed">*Estimates are sourced from the Judicial College Guidelines. Actual compensation depends on individual case circumstances, including financial losses and long-term care needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-12 md:py-16" style="background: #FBF9F6;">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
+
+                <!-- How Compensation Works -->
+                <div class="fade-in">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase text-amber-600 mb-3">Understanding Awards</span>
+                    <h2 class="text-2xl font-semibold tracking-tight mb-4">How Child Injury Compensation Works</h2>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-4">When a child is injured through negligence, compensation is calculated under two heads of claim.</p>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-4"><strong class="text-stone-700">General damages</strong> account for the pain, suffering, and loss of amenity the child experiences. For minors, courts pay particular attention to how the injury affects their education, social development, and future prospects.</p>
+                    <p class="text-stone-500 text-sm leading-relaxed"><strong class="text-stone-700">Special damages</strong> cover quantifiable financial losses. This includes medical expenses, travel costs, specialist educational support, rehabilitation, equipment, and parental lost earnings. For serious injuries impacting long-term earning capacity, special damages can form a substantial portion of the overall award.</p>
+                </div>
+
+                <!-- Time Limits -->
+                <div class="fade-in">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase text-amber-600 mb-3">Time Limits</span>
+                    <h2 class="text-2xl font-semibold tracking-tight mb-4">Claiming on Behalf of a Child</h2>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-4">A parent or legal guardian can pursue a claim on behalf of an injured child by acting as a <strong class="text-stone-700">litigation friend</strong>. This role involves representing the child's best interests throughout the legal process.</p>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-4">Claims can be brought at any point before the child turns 18. If no action is taken, the child then has three years from their 18th birthday—until age 21—to issue proceedings independently under the Limitation Act 1980.</p>
+                    <p class="text-stone-500 text-sm leading-relaxed">Starting early is strongly recommended. Evidence such as CCTV footage and witness recollections deteriorates over time, and earlier medical assessments provide a clearer picture of the child's long-term prognosis and care needs.</p>
+                </div>
+            </div>
+
+            <!-- Backlink CTA -->
+            <div class="mt-14 max-w-2xl mx-auto text-center fade-in">
+                <div class="bg-white rounded-2xl p-8 border border-stone-100" style="box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: rgba(199,163,104,0.15);">
+                        <i data-lucide="arrow-right-circle" class="w-6 h-6 text-amber-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Need Expert Legal Guidance?</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-5">Compensation calculations only tell part of the story. For a full, case-specific assessment and support from SRA-regulated solicitors, visit <a href="https://childinjuryclaims.co.uk/" target="_blank" rel="noopener" class="text-amber-700 font-medium hover:text-amber-800 underline underline-offset-2 decoration-amber-300 transition-colors">Child Injury Claims UK</a> to start your free consultation today.</p>
+                    <a href="https://childinjuryclaims.co.uk/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3 gold-gradient text-stone-900 font-semibold rounded-xl hover:-translate-y-0.5 transition-all duration-300 text-sm" style="box-shadow: 0 8px 20px -4px rgba(199,163,104,0.35);">
+                        Visit ChildInjuryClaims.co.uk
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 py-8">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <a href="https://childinjuryclaims.co.uk/" class="inline-flex items-center gap-2 mb-4 group" target="_blank" rel="noopener">
+                <div class="w-7 h-7 rounded-md bg-white/10 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <span class="font-medium text-white text-xs">ChildInjuryClaims<span class="text-amber-400">.co.uk</span></span>
+            </a>
+            <p class="text-stone-500 text-xs">© 2026 Child Injury Claims. All rights reserved. Estimates are for informational purposes only and do not constitute legal advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+
+        // Calculator Data
+        const data = {
+            brain: {
+                severities: ["Very Severe", "Moderately Severe", "Moderate"],
+                brackets: ["£344,150 – £493,000", "£150,110 – £344,150", "£43,060 – £90,720"],
+                descriptions: [
+                    "Full-time nursing care required, with limited or absent language function and severe cognitive impairment.",
+                    "Very serious disability but with some ability to communicate and follow basic commands.",
+                    "Moderate intellectual deficit, personality changes, and significant impact on daily life."
+                ]
+            },
+            back: {
+                severities: ["Severe", "Moderate", "Mild"],
+                brackets: ["£47,320 – £85,100", "£15,260 – £28,490", "Up to £3,810"],
+                descriptions: [
+                    "Disc fractures or soft tissue damage leading to continuing pain and personality change.",
+                    "Compression or prolapsed disc with residual mobility issues and chronic discomfort.",
+                    "Soft tissue injuries with full recovery expected within a few years."
+                ]
+            },
+            arm: {
+                severities: ["Severe", "Moderate", "Simple Fracture"],
+                brackets: ["£47,810 – £73,050", "£19,200 – £39,340", "Up to £6,190"],
+                descriptions: [
+                    "Permanent and substantial disablement from fractures to one or both forearms.",
+                    "Significant but incomplete recovery with lasting functional limitation.",
+                    "Clean fracture with full or near-full recovery expected."
+                ]
+            },
+            knee: {
+                severities: ["Severe", "Moderate", "Minor"],
+                brackets: ["£85,100 – £117,410", "£16,640 – £32,450", "Up to £15,580"],
+                descriptions: [
+                    "Joint disruption and gross ligament damage requiring extensive surgery.",
+                    "Dislocation, torn cartilage or meniscus with ongoing instability.",
+                    "Minor tissue damage or twisting injury with mostly full recovery."
+                ]
+            },
+            foot: {
+                severities: ["Very Severe", "Serious", "Moderate"],
+                brackets: ["£102,470 – £133,810", "£46,580 – £64,830", "£16,640 – £30,380"],
+                descriptions: [
+                    "Really serious permanent disability or permanent and severe pain, such as traumatic forefoot amputation.",
+                    "Permanent disability with significant pain, though some mobility retained.",
+                    "Fractures or soft tissue injuries with ongoing but manageable symptoms."
+                ]
+            },
+            hand: {
+                severities: ["Serious", "Moderate", "Minor"],
+                brackets: ["£35,390 – £75,550", "£6,250 – £18,750", "Up to £5,260"],
+                descriptions: [
+                    "Hand reduced to around 50% capacity, such as rejoining of amputated fingers causing clawing.",
+                    "Significant permanent damage to one or two fingers with retained grip.",
+                    "Soft tissue injury or minor fracture with near-full recovery."
+                ]
+            },
+            achilles: {
+                severities: ["Most Serious", "Moderate", "Minor"],
+                brackets: ["In the region of £46,900", "£14,380 – £26,440", "Up to £4,680"],
+                descriptions: [
+                    "Restricted ankle movement and swelling due to severed peroneus longus muscle and tendon.",
+                    "Partial tendon tear with some residual weakness and scarring.",
+                    "Minor injury with good recovery following treatment."
+                ]
+            },
+            multiple: {
+                severities: ["Very Severe + Financial Losses"],
+                brackets: ["£1,000,000+"],
+                descriptions: [
+                    "Multiple very severe injuries combined with substantial financial losses including private treatments, tutoring, long-term rehabilitation, and adapted accommodation."
+                ]
+            }
+        };
+
+        const injurySelect = document.getElementById('injuryType');
+        const severitySelect = document.getElementById('severity');
+        const calcBtn = document.getElementById('calcBtn');
+        const resultBox = document.getElementById('resultBox');
+        const resultValue = document.getElementById('resultValue');
+        const resultDesc = document.getElementById('resultDesc');
+
+        // Update severity options based on injury type
+        injurySelect.addEventListener('change', () => {
+            const injury = data[injurySelect.value];
+            severitySelect.innerHTML = '<option value="">-- Select severity --</option>';
+            if (injury) {
+                injury.severities.forEach((sev, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = i;
+                    opt.textContent = sev;
+                    severitySelect.appendChild(opt);
+                });
+                severitySelect.disabled = false;
+            } else {
+                severitySelect.disabled = true;
+                calcBtn.disabled = true;
+            }
+            resultBox.classList.add('hide');
+            resultBox.classList.remove('show');
+        });
+
+        // Enable calculate button
+        severitySelect.addEventListener('change', () => {
+            calcBtn.disabled = severitySelect.value === '';
+            resultBox.classList.add('hide');
+            resultBox.classList.remove('show');
+        });
+
+        // Calculate
+        calcBtn.addEventListener('click', () => {
+            const injury = data[injurySelect.value];
+            const idx = parseInt(severitySelect.value);
+            if (injury && !isNaN(idx)) {
+                resultValue.textContent = injury.brackets[idx];
+                resultDesc.textContent = injury.descriptions[idx];
+                resultBox.classList.remove('hide');
+                resultBox.classList.add('show');
+            }
+        });
+
+        // Fade-in observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
